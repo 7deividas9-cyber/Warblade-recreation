@@ -94,12 +94,73 @@ float opacity = 0.0f;
 // With all blocking the opacity variable (Need to create an opacity variable for EACH element)
 
 static float settingOpacity = 0.0f;
+static float audOpacity = 0.0f;
+static float resOpacity = 0.0f;
+static float diffOpacity = 0.0f;
+static float fullOpacity = 0.0f;
+static float highOpacity = 0.0f;
 static float playOpacity = 0.0f;
+static float exitsetOpacity = 0.0f;
 static float exitOpacity = 0.0f;
 
 static float settingGOpacity = 0.0f;
+static float audGOpacity = 0.0f;
+static float resGOpacity = 0.0f;
+static float diffGOpacity = 0.0f;
+static float fullGOpacity = 0.0f;
+static float highGOpacity = 0.0f;
 static float playGOpacity = 0.0f;
+static float exitsetGOpacity = 0.0f;
 static float exitGOpacity = 0.0f;
+
+static float onOpacity = 0.0f;
+static float onGOpacity = 0.0f;
+static float offOpacity = 0.0f;
+static float offGOpacity = 0.0f;
+
+static float onHOpacity = 0.0f;
+static float onHGOpacity = 0.0f;
+static float offHOpacity = 0.0f;
+static float offHGOpacity = 0.0f;
+
+static float easyOpacity = 0.0f;
+static float easyGOpacity = 0.0f;
+static float normalOpacity = 0.0f;
+static float normalGOpacity = 0.0f;
+static float hardOpacity = 0.0f;
+static float hardGOpacity = 0.0f;
+
+static float aud0Opacity = 0.0f;
+static float aud0GOpacity = 0.0f;
+static float aud1Opacity = 0.0f;
+static float aud1GOpacity = 0.0f;
+static float aud2Opacity = 0.0f;
+static float aud2GOpacity = 0.0f;
+static float aud3Opacity = 0.0f;
+static float aud3GOpacity = 0.0f;
+static float aud4Opacity = 0.0f;
+static float aud4GOpacity = 0.0f;
+static float aud5Opacity = 0.0f;
+static float aud5GOpacity = 0.0f;
+static float aud6Opacity = 0.0f;
+static float aud6GOpacity = 0.0f;
+static float aud7Opacity = 0.0f;
+static float aud7GOpacity = 0.0f;
+static float aud8Opacity = 0.0f;
+static float aud8GOpacity = 0.0f;
+
+static float res0Opacity = 0.0f;
+static float res0GOpacity = 0.0f;
+static float res1Opacity = 0.0f;
+static float res1GOpacity = 0.0f;
+static float res2Opacity = 0.0f;
+static float res2GOpacity = 0.0f;
+static float res3Opacity = 0.0f;
+static float res3GOpacity = 0.0f;
+static float res4Opacity = 0.0f;
+static float res4GOpacity = 0.0f;
+static float res5Opacity = 0.0f;
+static float res5GOpacity = 0.0f;
 
 float fadeSpeed = 0.125f;
 
@@ -295,6 +356,230 @@ void checkOpacity() {
         playOpacity = 1.0f;
     }
 
+    if (resOpacity > 1.0f) {
+        resOpacity = 1.0f;
+    }
+
+    if (resGOpacity > 0.05f) {
+        resGOpacity = 0.05f;
+    }
+
+    if (audOpacity > 1.0f) {
+        audOpacity = 1.0f;
+    }
+
+    if (audGOpacity > 0.05f) {
+        audGOpacity = 0.05f;
+    }
+
+    if (diffOpacity > 1.0f) {
+        diffOpacity = 1.0f;
+    }
+
+    if (diffGOpacity > 0.05f) {
+        diffGOpacity = 0.05f;
+    }
+
+    if (fullOpacity > 1.0f) {
+        fullOpacity = 1.0f;
+    }
+
+    if (fullGOpacity > 0.05f) {
+        fullGOpacity = 0.05f;
+    }
+
+    if (highOpacity > 1.0f) {
+        highOpacity = 1.0f;
+    }
+
+    if (highGOpacity > 0.05f) {
+        highGOpacity = 0.05f;
+    }
+
+    if (exitsetOpacity > 1.0f) {
+        exitsetOpacity = 1.0f;
+    }
+
+    if (exitsetGOpacity > 0.05f) {
+        exitsetGOpacity = 0.05f;
+    }
+
+    if (aud0Opacity > 1.0f) {
+        aud0Opacity = 1.0f;
+    }
+
+    if (aud0GOpacity > 0.05f) {
+        aud0GOpacity = 0.05f;
+    }
+
+    if (aud1Opacity > 1.0f) {
+        aud1Opacity = 1.0f;
+    }
+
+    if (aud1GOpacity > 0.05f) {
+        aud1GOpacity = 0.05f;
+    }
+
+    if (aud2Opacity > 1.0f) {
+        aud2Opacity = 1.0f;
+    }
+
+    if (aud2GOpacity > 0.05f) {
+        aud2GOpacity = 0.05f;
+    }
+
+    if (aud3Opacity > 1.0f) {
+        aud3Opacity = 1.0f;
+    }
+
+    if (aud3GOpacity > 0.05f) {
+        aud3GOpacity = 0.05f;
+    }
+
+    if (aud4Opacity > 1.0f) {
+        aud4Opacity = 1.0f;
+    }
+
+    if (aud4GOpacity > 0.05f) {
+        aud4GOpacity = 0.05f;
+    }
+
+    if (aud5Opacity > 1.0f) {
+        aud5Opacity = 1.0f;
+    }
+
+    if (aud5GOpacity > 0.05f) {
+        aud5GOpacity = 0.05f;
+    }
+
+    if (aud6Opacity > 1.0f) {
+        aud6Opacity = 1.0f;
+    }
+
+    if (aud6GOpacity > 0.05f) {
+        aud6GOpacity = 0.05f;
+    }
+
+    if (aud7Opacity > 1.0f) {
+        aud7Opacity = 1.0f;
+    }
+
+    if (aud7GOpacity > 0.05f) {
+        aud7GOpacity = 0.05f;
+    }
+
+    if (aud8Opacity > 1.0f) {
+        aud8Opacity = 1.0f;
+    }
+
+    if (aud8GOpacity > 0.05f) {
+        aud8GOpacity = 0.05f;
+    }
+
+    if (onOpacity > 1.0f) {
+        onOpacity = 1.0f;
+    }
+
+    if (onGOpacity > 0.05f) {
+        onGOpacity = 0.05f;
+    }
+
+    if (offOpacity > 1.0f) {
+        offOpacity = 1.0f;
+    }
+
+    if (offGOpacity > 0.05f) {
+        offGOpacity = 0.05f;
+    }
+
+    if (onHOpacity > 1.0f) {
+        onHOpacity = 1.0f;
+    }
+
+    if (onHGOpacity > 0.05f) {
+        onHGOpacity = 0.05f;
+    }
+
+    if (offHOpacity > 1.0f) {
+        offHOpacity = 1.0f;
+    }
+
+    if (offHGOpacity > 0.05f) {
+        offHGOpacity = 0.05f;
+    }
+
+    if (easyOpacity > 1.0f) {
+        easyOpacity = 1.0f;
+    }
+
+    if (easyGOpacity > 0.05f) {
+        easyGOpacity = 0.05f;
+    }
+
+    if (normalOpacity > 1.0f) {
+        normalOpacity = 1.0f;
+    }
+
+    if (normalGOpacity > 0.05f) {
+        normalGOpacity = 0.05f;
+    }
+
+    if (hardOpacity > 1.0f) {
+        hardOpacity = 1.0f;
+    }
+
+    if (hardGOpacity > 0.05f) {
+        hardGOpacity = 0.05f;
+    }
+
+    if (res0Opacity > 1.0f) {
+        res0Opacity = 1.0f;
+    }
+
+    if (res0GOpacity > 0.05f) {
+        res0GOpacity = 0.05f;
+    }
+
+    if (res1Opacity > 1.0f) {
+        res1Opacity = 1.0f;
+    }
+
+    if (res1GOpacity > 0.05f) {
+        res1GOpacity = 0.05f;
+    }
+
+    if (res2Opacity > 1.0f) {
+        res2Opacity = 1.0f;
+    }
+
+    if (res2GOpacity > 0.05f) {
+        res2GOpacity = 0.05f;
+    }
+
+    if (res3Opacity > 1.0f) {
+        res3Opacity = 1.0f;
+    }
+
+    if (res3GOpacity > 0.05f) {
+        res3GOpacity = 0.05f;
+    }
+
+    if (res4Opacity > 1.0f) {
+        res4Opacity = 1.0f;
+    }
+
+    if (res4GOpacity > 0.05f) {
+        res4GOpacity = 0.05f;
+    }
+
+    if (res5Opacity > 1.0f) {
+        res5Opacity = 1.0f;
+    }
+
+    if (res5GOpacity > 0.05f) {
+        res5GOpacity = 0.05f;
+    }
+
     if (playGOpacity > 0.05f) {
         playGOpacity = 0.05f;
     }
@@ -306,7 +591,15 @@ void update() {
     switch (audio)
     {
     case menu::settings::audio::AUD0:
-        DrawTextureEx(tex.loadSprite("aud0.png", AUD), { 450, 125 }, 0.0f, 1.0f, WHITE);
+
+        aud1GOpacity = 0.0f;
+        aud1Opacity = 0.0f;
+
+        aud0Opacity += GetFrameTime() * btnFadeInSpeed;
+        aud0GOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud0GOpacity));
+        DrawTextureEx(tex.loadSprite("aud0.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud0Opacity));
         SetMusicVolume(currM.CURRENT, 0.0f);
         SetSoundVolume(currS.CURRENT, 0.0f);
         iniAUD = 0;
@@ -315,9 +608,22 @@ void update() {
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
 
+        checkOpacity();
+
         break;
     case menu::settings::audio::AUD1:
-        DrawTextureEx(tex.loadSprite("aud1.png", AUD), { 450, 125 }, 0.0f, 1.0f, WHITE);
+
+        aud0GOpacity = 0.0f;
+        aud0Opacity = 0.0f;
+
+        aud2GOpacity = 0.0f;
+        aud2Opacity = 0.0f;
+
+        aud1Opacity += GetFrameTime() * btnFadeInSpeed;
+        aud1GOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud1GOpacity));
+        DrawTextureEx(tex.loadSprite("aud1.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud1Opacity));
        SetMusicVolume(currM.CURRENT, 0.125f);
        SetSoundVolume(currS.CURRENT, 0.125f);
         iniAUD = 1;
@@ -326,9 +632,22 @@ void update() {
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
 
+        checkOpacity();
+
         break;
     case menu::settings::audio::AUD2:
-        DrawTextureEx(tex.loadSprite("aud2.png", AUD), { 450, 125 }, 0.0f, 1.0f, WHITE);
+
+        aud1GOpacity = 0.0f;
+        aud1Opacity = 0.0f;
+
+        aud3GOpacity = 0.0f;
+        aud3Opacity = 0.0f;
+
+        aud2Opacity += GetFrameTime() * btnFadeInSpeed;
+        aud2GOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud2GOpacity));
+        DrawTextureEx(tex.loadSprite("aud2.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud2Opacity));
         SetMusicVolume(currM.CURRENT, 0.250f);
         SetSoundVolume(currS.CURRENT, 0.250f);
         iniAUD = 2;
@@ -337,9 +656,22 @@ void update() {
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
 
+        checkOpacity();
+
         break;
     case menu::settings::audio::AUD3:
-        DrawTextureEx(tex.loadSprite("aud3.png", AUD), { 450, 125 }, 0.0f, 1.0f, WHITE);
+
+        aud2GOpacity = 0.0f;
+        aud2Opacity = 0.0f;
+
+        aud4GOpacity = 0.0f;
+        aud4Opacity = 0.0f;
+
+        aud3Opacity += GetFrameTime() * btnFadeInSpeed;
+        aud3GOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud3GOpacity));
+        DrawTextureEx(tex.loadSprite("aud3.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud3Opacity));
         SetMusicVolume(currM.CURRENT, 0.375f);
         SetSoundVolume(currS.CURRENT, 0.375f);
         iniAUD = 3;
@@ -348,9 +680,22 @@ void update() {
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
 
+        checkOpacity();
+
         break;
     case menu::settings::audio::AUD4:
-        DrawTextureEx(tex.loadSprite("aud4.png", AUD), { 450, 125 }, 0.0f, 1.0f, WHITE);
+
+        aud3GOpacity = 0.0f;
+        aud3Opacity = 0.0f;
+
+        aud5GOpacity = 0.0f;
+        aud5Opacity = 0.0f;
+
+        aud4Opacity += GetFrameTime() * btnFadeInSpeed;
+        aud4GOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud4GOpacity));
+        DrawTextureEx(tex.loadSprite("aud4.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud4Opacity));
        SetMusicVolume(currM.CURRENT, 0.5f);
        SetSoundVolume(currS.CURRENT, 0.5f);
         iniAUD = 4;
@@ -359,9 +704,22 @@ void update() {
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
 
+        checkOpacity();
+
         break;
     case menu::settings::audio::AUD5:
-        DrawTextureEx(tex.loadSprite("aud5.png", AUD), { 450, 125 }, 0.0f, 1.0f, WHITE);
+
+        aud4GOpacity = 0.0f;
+        aud4Opacity = 0.0f;
+
+        aud6GOpacity = 0.0f;
+        aud6Opacity = 0.0f;
+
+        aud5Opacity += GetFrameTime() * btnFadeInSpeed;
+        aud5GOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud5GOpacity));
+        DrawTextureEx(tex.loadSprite("aud5.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud5Opacity));
        SetMusicVolume(currM.CURRENT, 0.625f);
        SetSoundVolume(currS.CURRENT, 0.625f);
         iniAUD = 5;
@@ -370,9 +728,22 @@ void update() {
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
 
+        checkOpacity();
+
         break;
     case menu::settings::audio::AUD6:
-        DrawTextureEx(tex.loadSprite("aud6.png", AUD), { 450, 125 }, 0.0f, 1.0f, WHITE);
+
+        aud5GOpacity = 0.0f;
+        aud5Opacity = 0.0f;
+
+        aud7GOpacity = 0.0f;
+        aud7Opacity = 0.0f;
+
+        aud6Opacity += GetFrameTime() * btnFadeInSpeed;
+        aud6GOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud6GOpacity));
+        DrawTextureEx(tex.loadSprite("aud6.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud6Opacity));
        SetMusicVolume(currM.CURRENT, 0.75f);
        SetSoundVolume(currS.CURRENT, 0.75f);
         iniAUD = 6;
@@ -381,9 +752,22 @@ void update() {
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
 
+        checkOpacity();
+
         break;
     case menu::settings::audio::AUD7:
-        DrawTextureEx(tex.loadSprite("aud7.png", AUD), { 450, 125 }, 0.0f, 1.0f, WHITE);
+
+        aud6GOpacity = 0.0f;
+        aud6Opacity = 0.0f;
+
+        aud8GOpacity = 0.0f;
+        aud8Opacity = 0.0f;
+
+        aud7Opacity += GetFrameTime() * btnFadeInSpeed;
+        aud7GOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud7GOpacity));
+        DrawTextureEx(tex.loadSprite("aud7.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud7Opacity));
        SetMusicVolume(currM.CURRENT, 0.875f);
        SetSoundVolume(currS.CURRENT, 0.875f);
         iniAUD = 7;
@@ -392,9 +776,19 @@ void update() {
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
 
+        checkOpacity();
+
         break;
     case menu::settings::audio::AUD8:
-        DrawTextureEx(tex.loadSprite("aud8.png", AUD), { 450, 125 }, 0.0f, 1.0f, WHITE);
+
+        aud7GOpacity = 0.0f;
+        aud7Opacity = 0.0f;
+
+        aud8Opacity += GetFrameTime() * btnFadeInSpeed;
+        aud8GOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud8GOpacity));
+        DrawTextureEx(tex.loadSprite("aud8.png", AUD), { 450, 125 }, 0.0f, 1.0f, Fade(WHITE, aud8Opacity));
        SetMusicVolume(currM.CURRENT, 1.0f);
        SetSoundVolume(currS.CURRENT, 1.0f);
         iniAUD = 8;
@@ -402,6 +796,8 @@ void update() {
         isSoundUnlocked = unlock::UNLOCKED;
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
+
+        checkOpacity();
 
         break;
     default:
@@ -414,38 +810,73 @@ void update() {
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
 
+        checkOpacity();
+
         break;
     }
 
     switch (difficulty)
     {
     case menu::settings::diff::EASY:
-        DrawTextureEx(tex.loadSprite("easy.png", UI), { 400, 255 }, 0.0f, 1.5f, WHITE);
+
+        normalGOpacity = 0.0f;
+        normalOpacity = 0.0f;
+
+        easyOpacity += GetFrameTime() * btnFadeInSpeed;
+        easyGOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", UI), { 400, 255 }, 0.0f, 1.5f, Fade(WHITE, easyGOpacity));
+        DrawTextureEx(tex.loadSprite("easy.png", UI), { 400, 255 }, 0.0f, 1.5f, Fade(WHITE, easyOpacity));
         iniDIFF = 0;
 
         isSoundUnlocked = unlock::UNLOCKED;
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
 
+        checkOpacity();
+
         break;
 
     case menu::settings::diff::NORMAL:
-        DrawTextureEx(tex.loadSprite("normal.png", UI), { 440, 240 }, 0.0f, 1.5f, WHITE);
+
+        easyGOpacity = 0.0f;
+        easyOpacity = 0.0f;
+
+        hardGOpacity = 0.0f;
+        hardOpacity = 0.0f;
+
+        normalOpacity += GetFrameTime() * btnFadeInSpeed;
+        normalGOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", UI), { 440, 240 }, 0.0f, 1.5f, Fade(WHITE, normalGOpacity));
+        DrawTextureEx(tex.loadSprite("normal.png", UI), { 440, 240 }, 0.0f, 1.5f, Fade(WHITE, normalOpacity));
         iniDIFF = 1;
 
         isSoundUnlocked = unlock::UNLOCKED;
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
 
+        checkOpacity();
+
         break;
 
     case menu::settings::diff::HARD:
-        DrawTextureEx(tex.loadSprite("hard.png", UI), { 400, 250 }, 0.0f, 1.5f, WHITE);
+
+        normalGOpacity = 0.0f;
+        normalOpacity = 0.0f;
+
+        hardOpacity += GetFrameTime() * btnFadeInSpeed;
+        hardGOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", UI), { 400, 250 }, 0.0f, 1.5f, Fade(WHITE, hardGOpacity));
+        DrawTextureEx(tex.loadSprite("hard.png", UI), { 400, 250 }, 0.0f, 1.5f, Fade(WHITE, hardOpacity));
         iniDIFF = 2;
 
         isSoundUnlocked = unlock::UNLOCKED;
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
+
+        checkOpacity();
 
         break;
 
@@ -466,7 +897,15 @@ void update() {
     switch (fullscreen)
     {
     case menu::settings::full::FULL_OFF:
-        DrawTextureEx(tex.loadSprite("off.png", UI), { 400, 375 }, 0.0f, 1.5f, WHITE);
+
+        onGOpacity = 0.0f;
+        onOpacity = 0.0f;
+
+        offOpacity += GetFrameTime() * btnFadeInSpeed;
+        offGOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", UI), { 400, 375 }, 0.0f, 1.5f, Fade(WHITE, offGOpacity));
+        DrawTextureEx(tex.loadSprite("off.png", UI), { 400, 375 }, 0.0f, 1.5f, Fade(WHITE, offOpacity));
 
         if (full.FULLSCREEN == 1) {
             toggleFullSceenWindow(W, H);
@@ -474,14 +913,25 @@ void update() {
 
         iniFULL = 0;
 
+        checkOpacity();
+
         break;
     case menu::settings::full::FULL_ON:
 
-        DrawTextureEx(tex.loadSprite("on.png", UI), { 400, 375 }, 0.0f, 1.5f, WHITE);   
+        offGOpacity = 0.0f;
+        offOpacity = 0.0f;
+
+        onOpacity += GetFrameTime() * btnFadeInSpeed;
+        onGOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", UI), { 400, 375 }, 0.0f, 1.5f, Fade(WHITE, onGOpacity));
+        DrawTextureEx(tex.loadSprite("on.png", UI), { 400, 375 }, 0.0f, 1.5f, Fade(WHITE, onOpacity));
         if (full.FULLSCREEN == 0) {
             toggleFullSceenWindow(W, H);
         }
         iniFULL = 1;
+
+        checkOpacity();
 
         break;
     }
@@ -489,22 +939,43 @@ void update() {
     switch (highlights)
     {
     case menu::settings::high::HIGH_ON:
-        DrawTextureEx(tex.loadSprite("on.png", UI), { 400, 500 }, 0.0f, 1.5f, WHITE);
+
+        offHGOpacity = 0.0f;
+        offHOpacity = 0.0f;
+
+        onHOpacity += GetFrameTime() * btnFadeInSpeed;
+        onHGOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", UI), { 400, 500 }, 0.0f, 1.5f, Fade(WHITE, onHGOpacity));
+        DrawTextureEx(tex.loadSprite("on.png", UI), { 400, 500 }, 0.0f, 1.5f, Fade(WHITE, onHOpacity));
         iniHIGH = 1;
 
         isSoundUnlocked = unlock::UNLOCKED;
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
 
+        checkOpacity();
+
         break;
 
     case menu::settings::high::HIGH_OFF:
-        DrawTextureEx(tex.loadSprite("off.png", UI), { 400, 500 }, 0.0f, 1.5f, WHITE);
+
+        onHGOpacity = 0.0f;
+        onHOpacity = 0.0f;
+
+        offHOpacity += GetFrameTime() * btnFadeInSpeed;
+        offHGOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", UI), { 400, 500 }, 0.0f, 1.5f, Fade(WHITE, offHGOpacity));
+        DrawTextureEx(tex.loadSprite("off.png", UI), { 400, 500 }, 0.0f, 1.5f, Fade(WHITE, offHOpacity));
         iniHIGH = 0;
 
         isSoundUnlocked = unlock::UNLOCKED;
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
+
+        checkOpacity();
+
         break;
 
     default:
@@ -520,7 +991,15 @@ void update() {
     switch (resolution)
     {
     case menu::settings::res::RES0:
-        DrawTextureEx(tex.loadSprite("256.png", RES), { 480, 10 }, 0.0f, 1.0f, WHITE);
+
+        res1GOpacity = 0.0f;
+        res1Opacity = 0.0f;
+
+        res0Opacity += GetFrameTime() * btnFadeInSpeed;
+        res0GOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", RES), { 480, 10 }, 0.0f, 1.0f, Fade(WHITE, res0GOpacity));
+        DrawTextureEx(tex.loadSprite("256.png", RES), { 480, 10 }, 0.0f, 1.0f, Fade(WHITE, res0Opacity));
         SetWindowSize(256,144);
 
         W = 256;
@@ -529,9 +1008,23 @@ void update() {
         isSoundUnlocked = unlock::UNLOCKED;
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
+
+        checkOpacity();
+
         break;
     case menu::settings::res::RES1:
-        DrawTextureEx(tex.loadSprite("960.png", RES), { 480, 10 }, 0.0f, 1.0f, WHITE);
+
+        res0GOpacity = 0.0f;
+        res0Opacity = 0.0f;
+
+        res2GOpacity = 0.0f;
+        res2Opacity = 0.0f;
+
+        res1Opacity += GetFrameTime() * btnFadeInSpeed;
+        res1GOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", RES), { 480, 10 }, 0.0f, 1.0f, Fade(WHITE, res1GOpacity));
+        DrawTextureEx(tex.loadSprite("960.png", RES), { 480, 10 }, 0.0f, 1.0f, Fade(WHITE, res1Opacity));
         SetWindowSize(960, 540);
 
         W = 960;
@@ -540,9 +1033,23 @@ void update() {
         isSoundUnlocked = unlock::UNLOCKED;
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
+
+        checkOpacity();
+
         break;
     case menu::settings::res::RES2:
-        DrawTextureEx(tex.loadSprite("1280.png", RES), { 480, 10 }, 0.0f, 1.0f, WHITE);
+
+        res1GOpacity = 0.0f;
+        res1Opacity = 0.0f;
+
+        res3GOpacity = 0.0f;
+        res3Opacity = 0.0f;
+
+        res2Opacity += GetFrameTime() * btnFadeInSpeed;
+        res2GOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("1280.png", RES), { 480, 10 }, 0.0f, 1.0f, Fade(WHITE, res2GOpacity));
+        DrawTextureEx(tex.loadSprite("1280.png", RES), { 480, 10 }, 0.0f, 1.0f, Fade(WHITE, res2Opacity));
         SetWindowSize(1280, 720);
 
         W = 1280;
@@ -551,9 +1058,23 @@ void update() {
         isSoundUnlocked = unlock::UNLOCKED;
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
+
+        checkOpacity();
+
         break;
     case menu::settings::res::RES3:
-        DrawTextureEx(tex.loadSprite("1366.png", RES), { 480, 10 }, 0.0f, 1.0f, WHITE);
+
+        res2GOpacity = 0.0f;
+        res2Opacity = 0.0f;
+
+        res4GOpacity = 0.0f;
+        res4Opacity = 0.0f;
+
+        res3Opacity += GetFrameTime() * btnFadeInSpeed;
+        res3GOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", RES), { 480, 10 }, 0.0f, 1.0f, Fade(WHITE, res3GOpacity));
+        DrawTextureEx(tex.loadSprite("1366.png", RES), { 480, 10 }, 0.0f, 1.0f, Fade(WHITE, res3Opacity));
         SetWindowSize(1366, 768);
 
         W = 1366;
@@ -562,9 +1083,23 @@ void update() {
         isSoundUnlocked = unlock::UNLOCKED;
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
+
+        checkOpacity();
+
         break;
     case menu::settings::res::RES4:
-        DrawTextureEx(tex.loadSprite("1600.png", RES), { 480, 10 }, 0.0f, 1.0f, WHITE);
+
+        res3GOpacity = 0.0f;
+        res3Opacity = 0.0f;
+
+        res5GOpacity = 0.0f;
+        res5Opacity = 0.0f;
+
+        res4Opacity += GetFrameTime() * btnFadeInSpeed;
+        res4GOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", RES), { 480, 10 }, 0.0f, 1.0f, Fade(WHITE, res4GOpacity));
+        DrawTextureEx(tex.loadSprite("1600.png", RES), { 480, 10 }, 0.0f, 1.0f, Fade(WHITE, res4Opacity));
         SetWindowSize(1600, 900);
 
         W = 1600;
@@ -573,9 +1108,20 @@ void update() {
         isSoundUnlocked = unlock::UNLOCKED;
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
+
+        checkOpacity();
+
         break;
     case menu::settings::res::RES5:
-        DrawTextureEx(tex.loadSprite("1920.png", RES), { 480, 10 }, 0.0f, 1.0f, WHITE);
+
+        res4GOpacity = 0.0f;
+        res4Opacity = 0.0f;
+
+        res5Opacity += GetFrameTime() * btnFadeInSpeed;
+        res5GOpacity += GetFrameTime() * glowSpeed;
+
+        DrawTextureEx(tex.loadSprite("black.png", RES), { 480, 10 }, 0.0f, 1.0f, Fade(WHITE, res5GOpacity));
+        DrawTextureEx(tex.loadSprite("1920.png", RES), { 480, 10 }, 0.0f, 1.0f, Fade(WHITE, res5Opacity));
         SetWindowSize(1920, 1080);
 
         W = 1920;
@@ -584,6 +1130,9 @@ void update() {
         isSoundUnlocked = unlock::UNLOCKED;
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
+
+        checkOpacity();
+
         break;
     default:
         DrawTextureEx(tex.loadSprite("960.png", RES), { 480, 10 }, 0.0f, 1.0f, WHITE);
@@ -595,6 +1144,9 @@ void update() {
         isSoundUnlocked = unlock::UNLOCKED;
         PlaySound(audHandler.loadAudio("settingselect.mp3", SFX_UI));
         soundConfigLoad();
+
+        checkOpacity();
+
         break;
     }
 
@@ -619,7 +1171,7 @@ void menuInit() {
             DrawTextureEx(tex.loadSprite("title.png", UI), { 580, 200 }, 0.0f, 2.0f, Fade(WHITE, opacity += fadeSpeed));
             DrawTextureEx(tex.loadSprite("play.png", UI), { 400, 500 }, 0.0f, 2.0f, Fade(WHITE, opacity += fadeSpeed));
             DrawTextureEx(tex.loadSprite("setting.png", UI), { 1100, 500 }, 0.0f, 2.0f, Fade(WHITE, opacity += fadeSpeed));
-            DrawTextureEx(tex.loadSprite("exit.png", UI), { 700, 700 }, 0.0f, 2.0f, Fade(WHITE, opacity += fadeSpeed));
+            DrawTextureEx(tex.loadSprite("exit.png", UI), { 710, 700 }, 0.0f, 2.0f, Fade(WHITE, opacity += fadeSpeed));
             DrawRectangle(0, 0, virtualResolutions::VIRTUAL_WIDTH, virtualResolutions::VIRTUAL_HEIGHT, Fade(WHITE, alphaFade -= alphaSpeed * (timedt.getDelta() - (8.0f))));
 
         }
@@ -627,7 +1179,7 @@ void menuInit() {
             DrawTextureEx(tex.loadSprite("title.png", UI), { 580, 200 }, 0.0f, 2.0f, WHITE);
                 DrawTextureEx(tex.loadSprite("playH.png", UI), { 400, 500 }, 0.0f, 2.0f, WHITE);
                 DrawTextureEx(tex.loadSprite("setting.png", UI), { 1100, 500 }, 0.0f, 2.0f, WHITE);
-                DrawTextureEx(tex.loadSprite("exit.png", UI), { 700, 700 }, 0.0f, 2.0f, WHITE);
+                DrawTextureEx(tex.loadSprite("exit.png", UI), { 710, 700 }, 0.0f, 2.0f, WHITE);
 
             hasEnded = true;
         }
@@ -647,7 +1199,7 @@ void menuInit() {
 
             DrawTextureEx(tex.loadSprite("play.png", UI), { 400, 500 }, 0.0f, 2.0f, WHITE);
             DrawTextureEx(tex.loadSprite("setting.png", UI), { 1100, 500 }, 0.0f, 2.0f, WHITE);
-            DrawTextureEx(tex.loadSprite("exit.png", UI), { 700, 700 }, 0.0f, 2.0f, WHITE);
+            DrawTextureEx(tex.loadSprite("exit.png", UI), { 710, 700 }, 0.0f, 2.0f, WHITE);
 
             // To make sure the player is not stuck when the menu starts //
             selectedButton = menu::selected::PLAY;
@@ -656,6 +1208,9 @@ void menuInit() {
 
         if (selectedButton == menu::selected::SETTING) {
             soundConfigLoad();
+
+            resOpacity = 0.0f;
+            resGOpacity = 0.0f;
 
             playOpacity = 0.0f;
             exitOpacity = 0.0f;
@@ -673,7 +1228,7 @@ void menuInit() {
 
             DrawTextureEx(tex.loadSprite("play.png", UI), { 400, 500 }, 0.0f, 2.0f, WHITE);
 
-            DrawTextureEx(tex.loadSprite("exit.png", UI), { 700, 700 }, 0.0f, 2.0f, WHITE);
+            DrawTextureEx(tex.loadSprite("exit.png", UI), { 710, 700 }, 0.0f, 2.0f, WHITE);
 
             DrawTextureEx(tex.loadSprite("black.png", UI), { 1100, 500 }, 0.0f, 2.0f, Fade(BLACK, settingGOpacity));
             DrawTextureEx(tex.loadSprite("settingH.png", UI), { 1100, 500 }, 0.0f, 2.0f, Fade(WHITE, settingOpacity));
@@ -684,11 +1239,20 @@ void menuInit() {
             selectedButton = menu::selected::INVIS;
             hideTitle = ON;
 
+            settingOpacity = 0.0f;
+            settingGOpacity = 0.0f;
+
+            audOpacity = 0.0f;
+            audGOpacity = 0.0f;
+
             isSoundUnlocked = unlock::UNLOCKED;
             PlaySound(audHandler.loadAudio("select.mp3", SFX_UI));
             
+            resOpacity += GetFrameTime() * btnFadeInSpeed;
+            resGOpacity += GetFrameTime() * glowSpeed;
 
-            DrawTextureEx(tex.loadSprite("res.png", UI), { 100, 0 }, 0.0f, 1.5f, WHITE);
+            DrawTextureEx(tex.loadSprite("black.png", UI), { 100, 0 }, 0.0f, 1.5f, Fade(BLACK, resGOpacity));
+            DrawTextureEx(tex.loadSprite("res.png", UI), { 100, 0 }, 0.0f, 1.5f, Fade(WHITE, resOpacity));
 
             DrawTextureEx(tex.loadSprite("audio.png", UI), { 100, 125 }, 0.0f, 1.5f, WHITE);
 
@@ -708,11 +1272,22 @@ void menuInit() {
 
         if (settingButton == menu::settings::settingSelect::AUDIO) {
 
+            resOpacity = 0.0f;
+            resGOpacity = 0.0f;
+
+            diffOpacity = 0.0f;
+            diffGOpacity = 0.0f;
+
             isSoundUnlocked = unlock::UNLOCKED;
             PlaySound(audHandler.loadAudio("select.mp3", SFX_UI));
 
+            audOpacity += GetFrameTime() * btnFadeInSpeed;
+            audGOpacity += GetFrameTime() * glowSpeed;
+
             DrawTextureEx(tex.loadSprite("res.png", UI), { 100, 0 }, 0.0f, 1.5f, WHITE);
-            DrawTextureEx(tex.loadSprite("audio.png", UI), { 100, 125 }, 0.0f, 1.5f, WHITE);
+
+            DrawTextureEx(tex.loadSprite("black.png", UI), { 100, 125 }, 0.0f, 1.5f, Fade(BLACK, audGOpacity));
+            DrawTextureEx(tex.loadSprite("audio.png", UI), { 100, 125 }, 0.0f, 1.5f, Fade(WHITE, audOpacity));
 
             DrawTextureEx(tex.loadSprite("diff.png", UI), { 100, 250 }, 0.0f, 1.5f, WHITE);
 
@@ -729,13 +1304,23 @@ void menuInit() {
 
         if (settingButton == menu::settings::settingSelect::DIFF) {
 
+            audOpacity = 0.0f;
+            audGOpacity = 0.0f;
+
+            fullOpacity = 0.0f;
+            fullGOpacity = 0.0f;
+
             isSoundUnlocked = unlock::UNLOCKED;
             PlaySound(audHandler.loadAudio("select.mp3", SFX_UI));
+
+            diffOpacity += GetFrameTime() * btnFadeInSpeed;
+            diffGOpacity += GetFrameTime() * glowSpeed;
 
             DrawTextureEx(tex.loadSprite("res.png", UI), { 100, 0 }, 0.0f, 1.5f, WHITE);
             DrawTextureEx(tex.loadSprite("audio.png", UI), { 100, 125 }, 0.0f, 1.5f, WHITE);
 
-            DrawTextureEx(tex.loadSprite("diff.png", UI), { 100, 250 }, 0.0f, 1.5f, WHITE);
+            DrawTextureEx(tex.loadSprite("black.png", UI), { 100, 250 }, 0.0f, 1.5f, Fade(WHITE, diffGOpacity));
+            DrawTextureEx(tex.loadSprite("diff.png", UI), { 100, 250 }, 0.0f, 1.5f, Fade(WHITE, diffOpacity));
 
             DrawTextureEx(tex.loadSprite("full.png", UI), { 100, 375 }, 0.0f, 1.5f, WHITE);
 
@@ -750,15 +1335,25 @@ void menuInit() {
 
         if (settingButton == menu::settings::settingSelect::FULL) {
 
+            diffOpacity = 0.0f;
+            diffGOpacity = 0.0f;
+
+            highOpacity = 0.0f;
+            highGOpacity = 0.0f;
+
             isSoundUnlocked = unlock::UNLOCKED;
             PlaySound(audHandler.loadAudio("select.mp3", SFX_UI));
+
+            fullOpacity += GetFrameTime() * btnFadeInSpeed;
+            fullGOpacity += GetFrameTime() * glowSpeed;
 
             DrawTextureEx(tex.loadSprite("res.png", UI), { 100, 0 }, 0.0f, 1.5f, WHITE);
             DrawTextureEx(tex.loadSprite("audio.png", UI), { 100, 125 }, 0.0f, 1.5f, WHITE);
 
             DrawTextureEx(tex.loadSprite("diff.png", UI), { 100, 250 }, 0.0f, 1.5f, WHITE);
 
-            DrawTextureEx(tex.loadSprite("full.png", UI), { 100, 375 }, 0.0f, 1.5f, WHITE);
+            DrawTextureEx(tex.loadSprite("black.png", UI), { 100, 375 }, 0.0f, 1.5f, Fade(WHITE, fullGOpacity));
+            DrawTextureEx(tex.loadSprite("full.png", UI), { 100, 375 }, 0.0f, 1.5f, Fade(WHITE, fullOpacity));
 
             DrawTextureEx(tex.loadSprite("high.png", UI), { 100, 500 }, 0.0f, 1.5f, WHITE);
 
@@ -772,11 +1367,17 @@ void menuInit() {
 
         if (settingButton == menu::settings::settingSelect::HIGH) {
 
-            isSoundUnlocked = unlock::UNLOCKED;
-            PlaySound(audHandler.loadAudio("select.mp3", SFX_UI));
+            fullOpacity = 0.0f;
+            fullGOpacity = 0.0f;
 
             exitOpacity = 0.0f;
             exitGOpacity = 0.0f;
+
+            isSoundUnlocked = unlock::UNLOCKED;
+            PlaySound(audHandler.loadAudio("select.mp3", SFX_UI));
+
+            highOpacity += GetFrameTime() * btnFadeInSpeed;
+            highGOpacity += GetFrameTime() * glowSpeed;
 
             DrawTextureEx(tex.loadSprite("res.png", UI), { 100, 0 }, 0.0f, 1.5f, WHITE);
             DrawTextureEx(tex.loadSprite("audio.png", UI), { 100, 125 }, 0.0f, 1.5f, WHITE);
@@ -785,7 +1386,8 @@ void menuInit() {
 
             DrawTextureEx(tex.loadSprite("full.png", UI), { 100, 375 }, 0.0f, 1.5f, WHITE);
 
-            DrawTextureEx(tex.loadSprite("high.png", UI), { 100, 500 }, 0.0f, 1.5f, WHITE);
+            DrawTextureEx(tex.loadSprite("black.png", UI), { 100, 500 }, 0.0f, 1.5f, Fade(WHITE, highGOpacity));
+            DrawTextureEx(tex.loadSprite("high.png", UI), { 100, 500 }, 0.0f, 1.5f, Fade(WHITE, highOpacity));
 
             DrawTextureEx(tex.loadSprite("exit.png", UI), { 100, 700 }, 0.0f, 1.5f, WHITE);
 
@@ -795,6 +1397,9 @@ void menuInit() {
         }
 
         if (settingButton == menu::settings::settingSelect::EXITSETTINGS) {
+
+            highOpacity = 0.0f;
+            highGOpacity = 0.0f;
 
             exitOpacity += GetFrameTime() * btnFadeInSpeed;
             exitGOpacity += GetFrameTime() * glowSpeed;
@@ -842,7 +1447,7 @@ void menuInit() {
 
             DrawTextureEx(tex.loadSprite("setting.png", UI), { 1100, 500 }, 0.0f, 2.0f, WHITE);
 
-            DrawTextureEx(tex.loadSprite("exit.png", UI), { 700, 700 }, 0.0f, 2.0f, WHITE);
+            DrawTextureEx(tex.loadSprite("exit.png", UI), { 710, 700 }, 0.0f, 2.0f, WHITE);
 
             if (IsKeyPressed(KEY_ENTER)) {
                 menuVisible = visible::OFF;
@@ -870,8 +1475,8 @@ void menuInit() {
 
             DrawTextureEx(tex.loadSprite("setting.png", UI), { 1100, 500 }, 0.0f, 2.0f, WHITE);
 
-            DrawTextureEx(tex.loadSprite("black.png", UI), { 700, 700 }, 0.0f, 2.0f, Fade(BLACK, exitGOpacity));
-            DrawTextureEx(tex.loadSprite("exitH.png", UI), { 700, 700 }, 0.0f, 2.0f, Fade(WHITE, exitOpacity));
+            DrawTextureEx(tex.loadSprite("black.png", UI), { 710, 700 }, 0.0f, 2.0f, Fade(BLACK, exitGOpacity));
+            DrawTextureEx(tex.loadSprite("exitH.png", UI), { 710, 700 }, 0.0f, 2.0f, Fade(WHITE, exitOpacity));
         }
 
         /////////////////////////////////
