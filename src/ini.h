@@ -68,51 +68,37 @@ void loadConfig(const char* path, config* config) {
 	fclose(file);
 }
 
-
 // This should work in both windows and unix systems. (hopefully)
-
+// NOTE: This needs to be switched away from strcat_s for portability.
+// strcat_s is a Microsoft-specific extension from the C Runtime, not standard
+// C. It is therefore unavailable (or behaves differently) on Unix-like systems
+// and with compilers that do not provide Microsoft extensions, preventing this
+// file from compiling consistently outside of Windows.
+//
+// Replacement should also preserve the current buffer bounds: appending must
+// stop before the fixed 256-byte destination is full and must always leave room
+// for the terminating null character.
 void iniSave(int W, int H, int AUD, int DIFF, int FULL, int HIGH) {
-	FILE* path = NULL;
-	char numBuffer[16];
-	fopen_s(&path, "./config.ini" , "wb"); // the mode "wb" write the file in binary //
+	FILE* path = fopen("./config.ini", "wb");
 
-	if (path) {
+	if (path != NULL) {
 		char fileBuffer[256];
-			*fileBuffer = '\0';
-			strcat_s(fileBuffer, 256, "WIDTH=");
-			strcat_s(fileBuffer, 256, itoa(W, numBuffer, 10));
-			strcat_s(fileBuffer, 256, "\n");
+		snprintf(fileBuffer, sizeof(fileBuffer),
+			"WIDTH=%d\nHEIGHT=%d\nAUDIO=%d\nDIFFICULTY=%d\nFULLSCREEN=%d\nHIGHLIGHT=%d\n",
+			W, H, AUD, DIFF, FULL, HIGH);
 
-			strcat_s(fileBuffer, 256, "HEIGHT=");
-			strcat_s(fileBuffer, 256, itoa(H, numBuffer, 10));
-			strcat_s(fileBuffer, 256, "\n");
-
-			strcat_s(fileBuffer, 256, "AUDIO=");
-			strcat_s(fileBuffer, 256, itoa(AUD, numBuffer, 10));
-			strcat_s(fileBuffer, 256, "\n");
-
-			strcat_s(fileBuffer, 256, "DIFFICULTY=");
-			strcat_s(fileBuffer, 256, itoa(DIFF, numBuffer, 10));
-			strcat_s(fileBuffer, 256, "\n");
-
-			strcat_s(fileBuffer, 256, "FULLSCREEN=");
-			strcat_s(fileBuffer, 256, itoa(FULL, numBuffer, 10));
-			strcat_s(fileBuffer, 256, "\n");
-
-			strcat_s(fileBuffer, 256, "HIGHLIGHT=");
-			strcat_s(fileBuffer, 256, itoa(HIGH, numBuffer, 10));
-			strcat_s(fileBuffer, 256, "\n");
-
-			size_t fileLength = strlen(fileBuffer);
-			fwrite(fileBuffer, fileLength, 1, path);
-
+		fwrite(fileBuffer, 1, strlen(fileBuffer), path);
 		fclose(path);
 	}
 }
 
 void appendBuffer(char* buffer, char c) {
 	if (!iscntrl(c)) {
-		char str[2] = {c, '\0'};
-		strcat_s(buffer, 256, str);
+		size_t length = strlen(buffer);
+
+		if (length < 255) {
+			buffer[length] = c;
+			buffer[length + 1] = '\0';
+		}
 	}
 }
