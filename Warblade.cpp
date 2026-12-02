@@ -74,16 +74,18 @@ int main(void)
 
     
 
-    Player player;
-    // TODO: create a global entity vector with type unique_ptr for easier application of .applyVelocity() and .Draw()
-    // it would be able to store every polymorth of entity such as player, enemy, projectile etc. in 1 vector
-
+    Player player(tex.loadSprite("player.png", ENTITY));
 
     timer timedt;
 
     //Texture2D bg = LoadTexture("media/textures/background/space0.png");
 
     SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
+
+    screenBoundary boundary(
+        virtualResolutions::VIRTUAL_WIDTH,
+        virtualResolutions::VIRTUAL_HEIGHT
+    );
 
     // Main game loop
     while (!exitGame)    // Detect window close button or ESC key
@@ -122,11 +124,11 @@ int main(void)
         if (menuVisible == visible::OFF) { // Makes sure the player can't move around while the menu is visible
             if (IsKeyDown(KEY_RIGHT)) player.updateVelocity(playerAccel, 0.0f);
             if (IsKeyDown(KEY_LEFT)) player.updateVelocity(-playerAccel, 0.0f);
-            if (IsKeyDown(KEY_UP)) player.updateVelocity(0.0f, -playerAccel);
-            if (IsKeyDown(KEY_DOWN)) player.updateVelocity(0.0f, playerAccel);
+            // if (IsKeyDown(KEY_UP)) player.updateVelocity(0.0f, -playerAccel);
+            // if (IsKeyDown(KEY_DOWN)) player.updateVelocity(0.0f, playerAccel);
         
 
-            player.applyVelocity();
+            player.applyVelocity(boundary);
 
         }
         //----------------------------------------------------------------------------------
@@ -234,6 +236,9 @@ int main(void)
 
         }
 
+        // NOTE: this is a debug function
+        // boundary.Draw();
+        
         EndTextureMode();
 
         // virtual resolutions used for proper scaling //

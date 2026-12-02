@@ -17,6 +17,17 @@ enum spriteType {
 	RES
 };
 
+// divinding this by 5 gives you a scaler for an image of size 320x320
+enum spriteSize {
+	R64x64 = 1,
+	R128x128 = 2,
+	R192x192 = 3,
+	R256x256 = 4,
+	R320x320 = 5,
+	R512x512 = 8,
+	R640x640 = 10
+};
+
 enum audioType {
 	OST,
 	SFX_ENTITY,
