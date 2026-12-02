@@ -137,6 +137,8 @@ struct audioHandler {
 			currS.CURRENT = audio.at(name);
 			return audio.at(name);
 		}
+		// TODO: if this is reached something bad might happen with no return statement
+		//return ;
 	};
 };
 
