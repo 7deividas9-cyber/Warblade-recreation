@@ -1,0 +1,2 @@
+timestamp,action,target,x,y,statSpeed,statDamage,statHealth
+1.0,spawn,BATTERFLY,500,100,2.0,10,50

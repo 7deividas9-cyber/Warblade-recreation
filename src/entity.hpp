@@ -208,4 +208,47 @@ struct Player : Entity
 
 struct Enemy : Entity
 {
+    int damage = 10;
+    float speed = 2.0f;
+    std::string moveType = "DOWN";
+    float timer = 0.0f;
+
+    Enemy(const Texture2D& loadedSprite, raylib::Vector2 pos, float spd, int dmg, int hp, std::string const& mType, spriteSize scale = R128x128)
+        : Entity(loadedSprite, scale), damage(dmg), speed(spd), moveType(mType)
+    {
+        this->setPos(pos);
+        this->health = hp;
+        this->isFriendly = false;
+        this->setVelocity(0.0f, speed);
+    }
+
+    void update()
+    {
+        timer += GetFrameTime();
+        if (moveType == "SIN_WAVE") {
+            this->setVelocity(sinf(timer * 4.0f) * speed, speed);
+        }
+        this->setPos(entityPos.x + velocity.x, entityPos.y + velocity.y);
+    }
+};
+
+inline void entityHandler::append(Texture2D const& tex, raylib::Vector2 const& pos, float speed, int damage, int health, std::string const& moveType)
+{
+    if (enemies.size() < maxSize) {
+        enemies.push_back(std::make_unique<Enemy>(tex, pos, speed, damage, health, moveType, R128x128));
+    }
+}
+
+inline void entityHandler::update()
+{
+    for (auto& e : enemies) {
+        e->update();
+    }
+}
+
+inline void entityHandler::Draw()
+{
+    for (auto& e : enemies) {
+        e->Draw();
+    }
 };

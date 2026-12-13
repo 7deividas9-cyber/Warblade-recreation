@@ -9,6 +9,8 @@
 #include <memory> // unique_ptr
 
 struct Projectile;
+struct Enemy;
+
 
 
 // Use this to declare what "type" the sprite is //
@@ -317,7 +319,18 @@ public:
 	void Draw();
 };
 
-struct entityHandler{
+struct entityHandler {
+private:
+	const int maxSize = 1024;
+	std::vector<std::unique_ptr<Enemy>> enemies;
+
+public:
+	entityHandler() = default;
+	~entityHandler() = default;
+
+	void append(Texture2D const& tex, raylib::Vector2 const& pos, float speed, int damage, int health, std::string const& moveType);
+	void update();
+	void Draw();
 };
 
 struct Handlers

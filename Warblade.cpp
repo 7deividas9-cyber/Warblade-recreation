@@ -78,6 +78,12 @@ int main(void)
 
     Player player(tex.loadSprite("player.png", ENTITY), R128x128);
 
+    std::vector<LevelEvent> levelEvents = LoadLevelEvents("../../../Assets/Levels/LEVEL0.csv");
+
+    size_t nextEventIndex = 0;
+    float levelTimer = 0.0f;
+
+
     // global timer since game start, updates at the end of drawing
     timer timedt;
 
@@ -134,7 +140,28 @@ int main(void)
 
             timedt.getDelta(); // BUG?: this being in the if statement could cause some unexpected lifetime bevahours for projectiles
             player.applyVelocity(boundary);
-            // TODO: future entity handler
+
+            if (currentScene == Scene::LEVEL0) {
+                levelTimer += GetFrameTime();
+
+                while (nextEventIndex < levelEvents.size() && levelTimer >= levelEvents[nextEventIndex].timestamp) {
+                    const auto& ev = levelEvents[nextEventIndex];
+                    if (ev.action == "spawn") {
+                        entities.append(
+                            tex.loadSprite("enemy1.png", ENEMY),
+                            { ev.x, ev.y },
+                            ev.statSpeed,
+                            ev.statDamage,
+                            ev.statHealth,
+                            ev.moveType
+                        );
+                    }
+                    nextEventIndex++;
+                }
+            }
+
+            
+             entities.update();
             projectiles.update();
         }
         //----------------------------------------------------------------------------------
@@ -228,6 +255,8 @@ int main(void)
 
                 test();
                 player.Draw();
+                entities.Draw();
+                DrawText(TextFormat("Events: %d | Timer: %.1f | Index: %d", (int)levelEvents.size(), levelTimer, (int)nextEventIndex), 20, 20, 30, YELLOW);
                 projectiles.Draw();
                 break;
 
@@ -241,6 +270,7 @@ int main(void)
                     WHITE);
 
                 player.Draw();
+                entities.Draw();
                 projectiles.Draw();
                 break;
             }

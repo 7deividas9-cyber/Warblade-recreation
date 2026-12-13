@@ -14,11 +14,15 @@ file(GLOB_RECURSE SRC_HEADERS CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/src/*.hpp"
 )
 
-add_executable(Warblade Warblade.cpp src/entity.cpp ${SRC_HEADERS})
+add_executable(Warblade Warblade.cpp src/entity.cpp src/level_loader.cpp ${SRC_HEADERS})
 target_link_libraries(Warblade PRIVATE raylib raylib_cpp::raylib_cpp)
 
 add_custom_command(TARGET Warblade POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_CURRENT_SOURCE_DIR}/media"
-        "$<TARGET_FILE_DIR:Warblade>/media"
+        "$<TARGET_FILE_DIR:Warblade>/media" 
+     COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/Assets"
+        "$<TARGET_FILE_DIR:Warblade>/Assets"
+
 )
