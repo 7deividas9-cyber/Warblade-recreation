@@ -146,15 +146,28 @@ int main(void)
 
                 while (nextEventIndex < levelEvents.size() && levelTimer >= levelEvents[nextEventIndex].timestamp) {
                     const auto& ev = levelEvents[nextEventIndex];
-                    if (ev.action == "spawn") {
-                        entities.append(
-                            tex.loadSprite("enemy1.png", ENEMY),
-                            { ev.x, ev.y },
-                            ev.statSpeed,
-                            ev.statDamage,
-                            ev.statHealth,
-                            ev.moveType
-                        );
+                    if (ev.action.starts_with("spawn")) {
+                        int count = 1;
+                        float spacingX = 120.0f;
+
+                        if (ev.action.size() > 6 && ev.action[5] == '_') {
+                            size_t secondUnderscore = ev.action.find('_', 6);
+                            count = std::stoi(ev.action.substr(6, secondUnderscore - 6));
+                            if (secondUnderscore != std::string::npos) {
+                                spacingX = std::stof(ev.action.substr(secondUnderscore + 1));
+                            }
+                        }
+
+                        for (int i = 0; i < count; i++) {
+                            entities.append(
+                                tex.loadSprite("enemy1.png", ENEMY),
+                                { ev.x + (i * spacingX), ev.y },
+                                ev.statSpeed,
+                                ev.statDamage,
+                                ev.statHealth,
+                                ev.moveType
+                            );
+                        }
                     }
                     nextEventIndex++;
                 }
@@ -163,6 +176,7 @@ int main(void)
             
              entities.update();
             projectiles.update();
+            entities.checkCollisions(projectiles, player);
         }
         //----------------------------------------------------------------------------------
         // Draw

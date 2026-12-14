@@ -1,2 +1,5 @@
 timestamp,action,target,x,y,statSpeed,statDamage,statHealth
-1.0,spawn,BATTERFLY,500,100,2.0,10,50
+4.0,spawn_8_150,BATTERFLY,500,100,2.0,10,50
+6.0,spawn_8_150,BATTERFLY,500,100,2.0,10,50
+8.0,spawn_8_150,BATTERFLY,500,100,2.0,10,50
+

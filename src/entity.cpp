@@ -45,6 +45,7 @@ void projectileHandler::update()
         if (p.lifetime <= 0.0f || p.health <= 0)
         {
             projectiles.erase(projectiles.begin() + i);
+            continue;
         }
         else
         {

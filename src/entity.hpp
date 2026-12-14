@@ -46,7 +46,7 @@ struct screenBoundary{
 // Base object for further structs such as Player, Enemy etc.
 struct Entity
 {
-    raylib::Texture2D sprite;
+    raylib::Texture2DUnmanaged sprite;
     raylib::Rectangle hitBox;
     raylib::Rectangle hurtBox;             // By making the hurtbox slightly smaller than the texture of the enemy we can improve the player experience in intense bullet hell moments
     raylib::Vector2 entityPos{0.0f, 0.0f}; // This is the top left pixel of the entity
@@ -230,7 +230,26 @@ struct Enemy : Entity
         }
         this->setPos(entityPos.x + velocity.x, entityPos.y + velocity.y);
     }
-};
+};  
+inline void entityHandler::checkCollisions(projectileHandler& pHandler, Player& player)
+{
+    for (auto& e : enemies) {
+        if (e->health <= 0) continue;
+
+        for (auto& p : pHandler.projectiles) {
+            if (p->isFriendly && p->health > 0 && CheckCollisionRecs(p->hitBox, e->hitBox)) {
+                e->health -= p->health;
+                p->health = 0;
+            }
+        }
+
+        if (e->health > 0 && CheckCollisionRecs(e->hitBox, player.hitBox)) {
+            player.health -= e->damage;
+            e->health = 0;
+        }
+    }
+}
+
 
 inline void entityHandler::append(Texture2D const& tex, raylib::Vector2 const& pos, float speed, int damage, int health, std::string const& moveType)
 {
@@ -244,6 +263,9 @@ inline void entityHandler::update()
     for (auto& e : enemies) {
         e->update();
     }
+    std::erase_if(enemies, [](const std::unique_ptr<Enemy>& e) {
+        return e->health <= 0 || e->entityPos.y > virtualResolutions::VIRTUAL_HEIGHT + 100.0f;
+        });
 }
 
 inline void entityHandler::Draw()
