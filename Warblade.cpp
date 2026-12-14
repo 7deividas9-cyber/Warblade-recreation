@@ -150,13 +150,15 @@ int main(void)
                         int count = 1;
                         float spacingX = 120.0f;
 
-                        if (ev.action.size() > 6 && ev.action[5] == '_') {
-                            size_t secondUnderscore = ev.action.find('_', 6);
+                        size_t secondUnderscore = ev.action.find('_', 6);
+                        if (secondUnderscore != std::string::npos) {
                             count = std::stoi(ev.action.substr(6, secondUnderscore - 6));
-                            if (secondUnderscore != std::string::npos) {
-                                spacingX = std::stof(ev.action.substr(secondUnderscore + 1));
-                            }
+                            spacingX = std::stof(ev.action.substr(secondUnderscore + 1));
                         }
+                        else {
+                            count = std::stoi(ev.action.substr(6));
+                        }
+
 
                         for (int i = 0; i < count; i++) {
                             entities.append(
@@ -167,6 +169,7 @@ int main(void)
                                 ev.statHealth,
                                 ev.moveType
                             );
+
                         }
                     }
                     nextEventIndex++;

@@ -29,9 +29,9 @@ std::vector<LevelEvent> LoadLevelEvents(const std::string& filePath)
 		if (line.back() == '\r') line.pop_back();
 
 		std::stringstream ss(line);
-		std::string cols[8];
+		std::string cols[9];
 
-		for (int i = 0; i < 8; i++)
+		for (int i = 0; i < 9; i++)
 		{
 			std::getline(ss, cols[i], ',');
 		}
@@ -45,6 +45,8 @@ std::vector<LevelEvent> LoadLevelEvents(const std::string& filePath)
 		ev.statSpeed = std::stof(cols[5]);
 		ev.statDamage = std::stoi(cols[6]);
 		ev.statHealth = std::stoi(cols[7]);
+		ev.moveType = cols[8].empty() ? "DOWN" : cols[8];
+
 
 		events.push_back(ev);
 	}
