@@ -64,6 +64,7 @@ struct Entity
     int health = 100;
     bool isFriendly; // To make sure player can't hit himself with his own projectiles
 
+
     Entity(const Texture2D &loadedSprite, spriteSize scale = R320x320)
     {
         this->sprite = loadedSprite;
@@ -216,13 +217,15 @@ struct Enemy : Entity
     int waveIndex = 0;
     raylib::Vector2 gridTarget{ 0.0f, 0.0f };
     bool hasGridTarget = false;
-
     bool isDying = false;
     float deathTimer = 0.0f;
     float deathDuration = 0.5f;
+    int scoreValue = 100;
 
-    Enemy(const Texture2D& loadedSprite, raylib::Vector2 pos, float spd, int dmg, int hp, std::string const& mType, spriteSize scale = R128x128)
-        : Entity(loadedSprite, scale), damage(dmg), speed(spd), moveType(mType)
+    Enemy(const Texture2D& loadedSprite, raylib::Vector2 pos, float spd, int dmg, int hp, std::string const& mType, int scoreVal = 100, spriteSize scale = R128x128)
+        : Entity(loadedSprite, scale), damage(dmg), speed(spd), scoreValue(scoreVal), moveType(mType)
+
+
     {
         size_t first = moveType.find_first_not_of(" \t");
         size_t last = moveType.find_last_not_of(" \t");
@@ -340,6 +343,9 @@ inline void entityHandler::checkCollisions(projectileHandler& pHandler, Player& 
             if (p->isFriendly && p->health > 0 && CheckCollisionRecs(p->hitBox, e->hitBox)) {
                 e->health -= p->health;
                 p->health = 0;
+                if (e->health <= 0) {
+                    score += e->scoreValue;
+                }
             }
         }
 
@@ -351,12 +357,13 @@ inline void entityHandler::checkCollisions(projectileHandler& pHandler, Player& 
 }
 
 
-inline void entityHandler::append(Texture2D const& tex, raylib::Vector2 const& pos, float speed, int damage, int health, std::string const& moveType, spriteSize size)
+inline void entityHandler::append(Texture2D const& tex, raylib::Vector2 const& pos, float speed, int damage, int health, std::string const& moveType, int scoreVal, spriteSize size)
 {
     if (enemies.size() < maxSize) {
-        enemies.push_back(std::make_unique<Enemy>(tex, pos, speed, damage, health, moveType, size));
+        enemies.push_back(std::make_unique<Enemy>(tex, pos, speed, damage, health, moveType, scoreVal, size));
     }
 }
+
 
 inline void entityHandler::update()
 {
