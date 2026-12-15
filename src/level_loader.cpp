@@ -8,7 +8,6 @@
 
 void LevelEvent::spawn(entityHandler& entities, spriteHandler& textures, int count, float spacingX) const
 {
-	const std::string spriteName = target + ".png";
 	for (int i = 0; i < count; i++)
 	{
 		entities.append(
@@ -76,6 +75,7 @@ std::vector<LevelEvent> LoadLevelEvents(const std::string& filePath)
 		ev.statDamage = std::stoi(cols[6]);
 		ev.statHealth = std::stoi(cols[7]);
 		ev.moveType = cols[8].empty() ? "DOWN" : cols[8];
+		ev.spriteName = ev.target + ".png";
 
 
 		events.push_back(ev);
