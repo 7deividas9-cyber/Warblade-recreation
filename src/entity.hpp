@@ -309,10 +309,10 @@ inline void entityHandler::checkCollisions(projectileHandler& pHandler, Player& 
 }
 
 
-inline void entityHandler::append(Texture2D const& tex, raylib::Vector2 const& pos, float speed, int damage, int health, std::string const& moveType)
+inline void entityHandler::append(Texture2D const& tex, raylib::Vector2 const& pos, float speed, int damage, int health, std::string const& moveType, spriteSize size)
 {
     if (enemies.size() < maxSize) {
-        enemies.push_back(std::make_unique<Enemy>(tex, pos, speed, damage, health, moveType, R128x128));
+        enemies.push_back(std::make_unique<Enemy>(tex, pos, speed, damage, health, moveType, size));
     }
 }
 

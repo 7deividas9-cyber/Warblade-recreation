@@ -55,7 +55,11 @@ enum projectileType {
 
 // og game reference https://strategywiki.org/wiki/Warblade/Enemies
 enum enemyType {
-	BATTERFLY
+	BATTERFLY, // charges straight down
+	MOTHWING, // Loads spawn at once using the organize_left and organize_right movement
+	BIG_MOTHWING, // periodically shoots a bullet at the current player's location while going side to side
+	UFO, // Big, constantly shoots tracking missles, lower hp to balance?
+	TANKER, // Big bullet sponge with no way to damage player, drops loads of score on death
 };
 
 // What enemies will be initialized with
@@ -332,7 +336,7 @@ public:
 	~entityHandler() = default;
 
 
-	void append(Texture2D const& tex, raylib::Vector2 const& pos, float speed, int damage, int health, std::string const& moveType);
+	void append(Texture2D const& tex, raylib::Vector2 const& pos, float speed, int damage, int health, std::string const& moveType, spriteSize size = R128x128);
 	void update();
 	void Draw();
 	void checkCollisions(projectileHandler& projectiles, Player& player);

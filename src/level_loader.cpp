@@ -1,12 +1,41 @@
 #include "level_loader.hpp"
 #include "raylib-cpp.hpp"
+#include "entity.hpp"
 #include <fstream>
 #include <sstream>
 #include <algorithm>
+#include <cctype>
+
+void LevelEvent::spawn(entityHandler& entities, spriteHandler& textures, int count, float spacingX) const
+{
+	const std::string spriteName = target + ".png";
+	for (int i = 0; i < count; i++)
+	{
+		entities.append(
+			textures.loadSprite(spriteName.c_str(), ENEMY),
+			{ x + (i * spacingX), y },
+			statSpeed,
+			statDamage,
+			statHealth,
+			moveType
+		);
+	}
+}
 
 static bool SortByTime(const LevelEvent& a, const LevelEvent& b)
 {
 	return a.timestamp < b.timestamp;
+}
+
+static std::string Trim(const std::string& value)
+{
+	const auto first = std::find_if_not(value.begin(), value.end(), [](unsigned char ch) {
+		return std::isspace(ch);
+	});
+	const auto last = std::find_if_not(value.rbegin(), value.rend(), [](unsigned char ch) {
+		return std::isspace(ch);
+	}).base();
+	return first < last ? std::string(first, last) : std::string{};
 }
 
 std::vector<LevelEvent> LoadLevelEvents(const std::string& filePath)
@@ -34,6 +63,7 @@ std::vector<LevelEvent> LoadLevelEvents(const std::string& filePath)
 		for (int i = 0; i < 9; i++)
 		{
 			std::getline(ss, cols[i], ',');
+			cols[i] = Trim(cols[i]);
 		}
 
 		LevelEvent ev;

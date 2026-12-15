@@ -78,7 +78,7 @@ int main(void)
 
     Player player(tex.loadSprite("player.png", ENTITY), R128x128);
 
-    std::vector<LevelEvent> levelEvents = LoadLevelEvents("../../../Assets/Levels/LEVEL0.csv");
+    std::vector<LevelEvent> levelEvents = LoadLevelEvents("./Assets/Levels/LEVEL0.csv");
 
     size_t nextEventIndex = 0;
     float levelTimer = 0.0f;
@@ -152,32 +152,22 @@ int main(void)
 
                         size_t secondUnderscore = ev.action.find('_', 6);
                         if (secondUnderscore != std::string::npos) {
-                            count = std::stoi(ev.action.substr(6, secondUnderscore - 6));
-                            spacingX = std::stof(ev.action.substr(secondUnderscore + 1));
+                            count = std::stoi(ev.action.substr(6, secondUnderscore - 6)); // value after first underscore is num of enemies
+                            spacingX = std::stof(ev.action.substr(secondUnderscore + 1)); // value after second undescore is spacing between spawned enemies
                         }
                         else {
                             count = std::stoi(ev.action.substr(6));
                         }
 
 
-                        for (int i = 0; i < count; i++) {
-                            entities.append(
-                                tex.loadSprite("enemy1.png", ENEMY),
-                                { ev.x + (i * spacingX), ev.y },
-                                ev.statSpeed,
-                                ev.statDamage,
-                                ev.statHealth,
-                                ev.moveType
-                            );
-
-                        }
+                        ev.spawn(entities, tex, count, spacingX);
                     }
                     nextEventIndex++;
                 }
             }
 
             
-             entities.update();
+            entities.update();
             projectiles.update();
             entities.checkCollisions(projectiles, player);
         }

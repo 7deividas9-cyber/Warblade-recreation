@@ -3,6 +3,9 @@
 #include <string>
 #include <vector>
 
+struct entityHandler;
+struct spriteHandler;
+
 struct LevelEvent {
     float timestamp = 0.0f;
     std::string action;      // Spawns
@@ -15,6 +18,7 @@ struct LevelEvent {
     std::string moveType;    
 
     LevelEvent() = default;
+    void spawn(entityHandler& entities, spriteHandler& textures, int count, float spacingX) const;
 };
 
 // Loads a single CSV file from an exact path
