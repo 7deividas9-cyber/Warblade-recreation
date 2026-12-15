@@ -177,8 +177,6 @@ struct Entity
             DrawTextureEx(sprite, entityPos, 0.0f, (float)this->spriteScaler / 5, WHITE);
         };
 
-        // For hitbox debugging
-        // this->hitBox.Draw(GREEN);
     }
 };
 
@@ -219,6 +217,10 @@ struct Enemy : Entity
     raylib::Vector2 gridTarget{ 0.0f, 0.0f };
     bool hasGridTarget = false;
 
+    bool isDying = false;
+    float deathTimer = 0.0f;
+    float deathDuration = 0.5f;
+
     Enemy(const Texture2D& loadedSprite, raylib::Vector2 pos, float spd, int dmg, int hp, std::string const& mType, spriteSize scale = R128x128)
         : Entity(loadedSprite, scale), damage(dmg), speed(spd), moveType(mType)
     {
@@ -238,6 +240,20 @@ struct Enemy : Entity
 
     void update()
     {
+        float dt = GetFrameTime();
+
+        if (health <= 0 && !isDying)
+        {
+            isDying = true;
+            hitBox = raylib::Rectangle { 0, 0, 0, 0 };
+        }
+
+        if (isDying)
+        {
+            deathTimer += dt;
+            return;
+        }
+
         timer += GetFrameTime();
 
         if (moveType == "SIN_WAVE")
@@ -289,6 +305,30 @@ struct Enemy : Entity
 
         this->setPos(entityPos.x + velocity.x, entityPos.y + velocity.y);
     }
+
+    void Draw()
+    {
+        if (!IsTextureValid(sprite)) return;
+
+        if (isDying)
+        {
+            float progress = deathTimer / deathDuration;
+            float baseScale = (float)this->spriteScaler / 5.0f;
+            float animScale = baseScale * (1.0f + progress * 0.8f);
+            float spinAngle = progress * 360.0f;
+            Color fadeColor = Fade(ORANGE, 1.0f - progress);
+
+            Rectangle src = { 0.0f, 0.0f, (float)sprite.width, (float)sprite.height };
+            Rectangle dest = { entityPos.x + (sprite.width * baseScale) * 0.5f, entityPos.y + (sprite.height * baseScale) * 0.5f, sprite.width * animScale, sprite.height * animScale };
+            Vector2 origin = { dest.width * 0.5f, dest.height * 0.5f };
+
+            DrawTexturePro(sprite, src, dest, origin, spinAngle, fadeColor);
+            return;
+        }
+
+        Entity::Draw();
+    }
+
 };
 
 inline void entityHandler::checkCollisions(projectileHandler& pHandler, Player& player)
@@ -324,9 +364,11 @@ inline void entityHandler::update()
         e->update();
     }
     std::erase_if(enemies, [](const std::unique_ptr<Enemy>& e) {
-        return e->health <= 0 || e->entityPos.y > virtualResolutions::VIRTUAL_HEIGHT + 100.0f;
+        return (e->isDying && e->deathTimer >= e->deathDuration) || e->entityPos.y > virtualResolutions::VIRTUAL_HEIGHT + 100.0f;
         });
 }
+
+
 
 inline void entityHandler::Draw()
 {
