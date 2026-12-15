@@ -46,7 +46,7 @@ struct screenBoundary{
 // Base object for further structs such as Player, Enemy etc.
 struct Entity
 {
-    raylib::Texture2D sprite;
+    raylib::Texture2DUnmanaged sprite;
     raylib::Rectangle hitBox;
     raylib::Rectangle hurtBox;             // By making the hurtbox slightly smaller than the texture of the enemy we can improve the player experience in intense bullet hell moments
     raylib::Vector2 entityPos{0.0f, 0.0f}; // This is the top left pixel of the entity
@@ -208,4 +208,128 @@ struct Player : Entity
 
 struct Enemy : Entity
 {
+    int damage = 10;
+    float speed = 2.0f;
+    std::string moveType = "DOWN";
+    float timer = 0.0f;
+    float dirX = 1.0f;
+    int waveIndex = 0;
+    raylib::Vector2 gridTarget{ 0.0f, 0.0f };
+    bool hasGridTarget = false;
+
+    Enemy(const Texture2D& loadedSprite, raylib::Vector2 pos, float spd, int dmg, int hp, std::string const& mType, spriteSize scale = R128x128)
+        : Entity(loadedSprite, scale), damage(dmg), speed(spd), moveType(mType)
+    {
+        size_t first = moveType.find_first_not_of(" \t");
+        size_t last = moveType.find_last_not_of(" \t");
+        if (first != std::string::npos) moveType = moveType.substr(first, last - first + 1);
+
+        this->setPos(pos);
+        this->health = hp;
+        this->isFriendly = false;
+        this->setVelocity(0.0f, speed);
+
+        int col = GetRandomValue(0, 7);
+        int row = GetRandomValue(0, 2);
+        gridTarget = raylib::Vector2{ 300.0f + (float)col * 160.0f, 120.0f + (float)row * 120.0f };
+    }
+
+    void update()
+    {
+        timer += GetFrameTime();
+
+        if (moveType == "SIN_WAVE")
+        {
+            this->setVelocity(sinf(timer * 4.0f) * speed * 2.0f, speed);
+        }
+        else if (moveType == "DOWN_WAVE")
+        {
+            // Fan left and right based on waveIndex (0 -> left, 1 -> right, etc.)
+            float dir = (waveIndex % 2 == 0) ? -1.0f : 1.0f;
+            float spread = dir * (0.5f + (waveIndex / 2) * 0.5f);
+            this->setVelocity(spread * speed, speed);
+        }
+        else if (moveType == "HOVER_TOP")
+        {
+            if (entityPos.x > virtualResolutions::VIRTUAL_WIDTH - hitBox.width - 50.0f) dirX = -1.0f;
+            this->setVelocity(speed * 2.5f * dirX, 0.0f);
+        }
+        else if (moveType == "ORGANIZE_LEFT" || moveType == "ORGANIZE_RIGHT")
+        {
+            float turnY = virtualResolutions::VIRTUAL_HEIGHT * 0.55f;
+
+            if (!hasGridTarget && entityPos.y < turnY)
+            {
+                // Dive down while drifting slightly inward from the side
+                float inwardX = (moveType == "ORGANIZE_LEFT") ? speed * 0.6f : -speed * 0.6f;
+                this->setVelocity(inwardX, speed * 1.8f);
+            }
+            else
+            {
+                // Swoop up into assigned formation grid slot
+                hasGridTarget = true;
+                raylib::Vector2 toTarget = { gridTarget.x - entityPos.x, gridTarget.y - entityPos.y };
+                float dist = toTarget.Length();
+                if (dist > 5.0f)
+                {
+                    this->setVelocity((toTarget.x / dist) * speed * 2.5f, (toTarget.y / dist) * speed * 2.5f);
+                }
+                else
+                {
+                    this->setVelocity(0.0f, 0.0f);
+                }
+            }
+        }
+        else
+        {
+            this->setVelocity(0.0f, speed);
+        }
+
+        this->setPos(entityPos.x + velocity.x, entityPos.y + velocity.y);
+    }
 };
+
+inline void entityHandler::checkCollisions(projectileHandler& pHandler, Player& player)
+{
+    for (auto& e : enemies) {
+        if (e->health <= 0) continue;
+
+        for (auto& p : pHandler.projectiles) {
+            if (p->isFriendly && p->health > 0 && CheckCollisionRecs(p->hitBox, e->hitBox)) {
+                e->health -= p->health;
+                p->health = 0;
+            }
+        }
+
+        if (e->health > 0 && CheckCollisionRecs(e->hitBox, player.hitBox)) {
+            player.health -= e->damage;
+            e->health = 0;
+        }
+    }
+}
+
+
+inline void entityHandler::append(Texture2D const& tex, raylib::Vector2 const& pos, float speed, int damage, int health, std::string const& moveType)
+{
+    if (enemies.size() < maxSize) {
+        enemies.push_back(std::make_unique<Enemy>(tex, pos, speed, damage, health, moveType, R128x128));
+    }
+}
+
+inline void entityHandler::update()
+{
+    for (auto& e : enemies) {
+        e->update();
+    }
+    std::erase_if(enemies, [](const std::unique_ptr<Enemy>& e) {
+        return e->health <= 0 || e->entityPos.y > virtualResolutions::VIRTUAL_HEIGHT + 100.0f;
+        });
+}
+
+inline void entityHandler::Draw()
+{
+    for (auto& e : enemies) {
+        e->Draw();
+        DrawText(e->moveType.c_str(), (int)e->entityPos.x, (int)e->entityPos.y - 25, 20, YELLOW); // Debug
+    }
+}

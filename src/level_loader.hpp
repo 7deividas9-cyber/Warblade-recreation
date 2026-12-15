@@ -1,21 +1,21 @@
-#pragma once                        
+#pragma once
 
-#include <string>                  
-#include <vector>                   
+#include <string>
+#include <vector>
 
-struct LevelEvent {                
-    float timestamp = 0.0f;         
-    std::string action;      // can add actions here like spawning      
-    std::string target;      // Name or id of enemy       
-    float x = 0.0f;                 
-    float y = 0.0f;                 
+struct LevelEvent {
+    float timestamp = 0.0f;
+    std::string action;      // Spawns
+    std::string target;      // Enemy type
+    float x = 0.0f;
+    float y = 0.0f;
     float statSpeed = 0.0f;
     int statDamage = 0;
-    int statHealth = 0;      // Maybe change statNames ? Also can add movement types
-
+    int statHealth = 0;
+    std::string moveType;    
 
     LevelEvent() = default;
 };
 
-
-std::vector<LevelEvent> LoadLevelEvents(const std::string& filePath); 
+// Loads a single CSV file from an exact path
+std::vector<LevelEvent> LoadLevelEvents(const std::string& filePath);
