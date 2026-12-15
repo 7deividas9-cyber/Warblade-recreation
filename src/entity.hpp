@@ -10,6 +10,7 @@ struct screenBoundary{
     // raylib::Rectangle windowDown;
     raylib::Rectangle windowLeft;
     raylib::Rectangle windowRight;
+    raylib::Rectangle playArea;
     const int playableArea = 960;
 
     // Creates a 5 px wide border all around the play area of the window
@@ -27,6 +28,7 @@ struct screenBoundary{
             windowLeft = raylib::Rectangle{-5, -5, 5, (float)height + 10};
             windowRight = raylib::Rectangle{(float)width, -5, 5, (float)height + 10};
         }
+        this->playArea = raylib::Rectangle{sideMargin, 0, sideMarginRightOffset, height}; // I could've used used this for out of bounds checks 🤦
     }
 
     // TODO: if you go outside teleport to just before the boundry

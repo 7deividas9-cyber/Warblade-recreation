@@ -59,7 +59,7 @@ enum enemyType {
 	MOTHWING, // Loads spawn at once using the organize_left and organize_right movement
 	BIG_MOTHWING, // periodically shoots a bullet at the current player's location while going side to side
 	UFO, // Big, constantly shoots tracking missles, lower hp to balance?
-	TANKER, // Big bullet sponge with no way to damage player, drops loads of score on death
+	TANKER, // Big bullet sponge with no way to damage player, drops loads of score on death, uses HOVER_RANDOM
 };
 
 // What enemies will be initialized with
@@ -69,7 +69,8 @@ enum movementType {
 	SIN_WAVE,
 	ORGANIZE_LEFT, // Enemies go down 3/4 of the screen until swooping inwards into a randomly assigned grid
 	ORGANIZE_RIGHT, // same as above but from the right
-	HOVER_TOP // Goes left and right across the top of the screen
+	HOVER_TOP, // Goes left and right across the top of the screen
+	HOVER_RANDOM // Goes from current point to random point on screen above the player in the play area constantly
 };
 
 // Used for temporarly locking sound effects so they don't repeat 100 times a ms.
